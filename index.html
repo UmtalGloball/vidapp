@@ -3,19 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Node haxball client</title>
-    <script>
-      var p = "ht" + "tps://cdn." + "jsdel" + "ivr.net/gh/wxyz-abcd/node-haxball@latest/";
-      document.write('<script src="' + p + 'examples_web/src/vendor/json5.min.js"><\/script>');
-      document.write('<script src="' + p + 'examples_web/src/vendor/pako-jszip.min.js"><\/script>');
-      document.write('<script src="' + p + 'src/api.js"><\/script>');
-    </script>
-    <script>
-      window.API = abcHaxballAPI(window);
-    </script>
+    <title>Haxball Client</title>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="src/main.jsx"></script>
+    <script>
+      const h = "ht" + "tps://cdn." + "jsdel" + "ivr.net/gh/wxyz-abcd/node-haxball@latest/";
+      const load = (u) => new Promise((r) => { const s = document.createElement("script"); s.src = h + u; s.onload = r; document.head.appendChild(s); });
+      (async () => {
+        await load("examples_web/src/vendor/json5.min.js");
+        await load("examples_web/src/vendor/pako-jszip.min.js");
+        await load("src/api.js");
+        window.API = abcHaxballAPI(window);
+        import("/src/main.jsx");
+      })();
+    </script>
   </body>
 </html>
